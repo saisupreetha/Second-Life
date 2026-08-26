@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+
+{% block title %}Welcome - SecondLife{% endblock %}
+
+{% block content %}
+<h1>Welcome to SecondLife!</h1>
+<p>Give your unwanted items a second chance. Help reduce waste and connect with your community.</p>
+<p>
+    <a href="{{ url_for('main.browse_items') }}" class="btn btn-primary">Browse Items</a>
+    {% if not session.get('user_id') %}
+        <a href="{{ url_for('main.register') }}" class="btn btn-secondary">Register</a>
+        <a href="{{ url_for('auth.login') }}" class="btn btn-secondary">Login</a>
+    {% else %}
+        <a href="{{ url_for('main.post_item') }}" class="btn btn-primary">Post an Item</a>
+    {% endif %}
+</p>
+<hr>
+<h2>About SecondLife</h2>
+<p>SecondLife is a sustainability-focused platform designed to reduce waste and promote responsible consumption. It connects individuals who wish to discard usable items with others who can repurpose them, giving products a second chance at life. Whether it's furniture, books, appliances, or more, users can easily post and browse available items.</p>
+<p>With built-in in-app messaging, communication between users is seamless and secure. SecondLife fosters a circular community, encouraging reuse, reducing landfill waste, and building meaningful connections through sharing.</p>
+{% endblock %}

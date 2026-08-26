@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: loopback
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DATABASE_PATH
+        value: /var/data/database.db
+      - key: UPLOAD_FOLDER
+        value: /var/data/uploads
+    disk:
+      name: loopback-data
+      mountPath: /var/data
+      sizeGB: 1

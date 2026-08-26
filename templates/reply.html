@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+
+{% block title %}Reply to Message - SecondLife{% endblock %}
+
+{% block content %}
+    <h2>Reply to {{ original_message.sender_username }}</h2>
+
+    <p><strong>Original message:</strong></p>
+    <blockquote>{{ original_message.message_text }}</blockquote>
+
+    <form method="post">
+        <input type="hidden" name="recipient" value="{{ original_message.sender_username }}">
+        <input type="hidden" name="item_id" value="{{ original_message.item_id }}">
+        <div>
+            <label for="message">Your Reply:</label><br>
+            <textarea id="message" name="message" rows="4" cols="50" required></textarea>
+        </div>
+        <br>
+        <button type="submit">Send Reply</button>
+        <a href="{{ url_for('messages.inbox') }}">Cancel</a>
+    </form>
+{% endblock %}

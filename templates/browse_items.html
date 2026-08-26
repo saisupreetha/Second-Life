@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+
+{% block title %}Browse Items - SecondLife{% endblock %}
+
+{% block content %}
+<h1>Browse Items</h1>
+
+{% if session.get('user_id') %}
+    <p><a href="{{ url_for('main.post_item') }}">Post an item</a></p>
+{% else %}
+    <p><a href="{{ url_for('auth.login') }}">Log in</a> to post an item.</p>
+{% endif %}
+
+{% if items %}
+    <div class="item-grid" style="display: flex; flex-wrap: wrap; gap: 20px;">
+    {% for item in items %}
+        <div class="item-card" style="border: 1px solid #ccc; padding: 10px; width: 200px;">
+            <a href="{{ url_for('main.item_detail', item_id=item.id) }}">
+                <img src="{{ url_for('static', filename='uploads/' ~ item.image_filename) }}" alt="{{ item.name }}" style="width: 100%; height: auto;">
+                <h3>{{ item.name }}</h3>
+            </a>
+            <!-- Description removed as per user request -->
+            <p><em>Posted by: {{ item.posted_by }}</em></p>
+        </div>
+    {% endfor %}
+    </div>
+{% else %}
+    <p>No items posted yet.</p>
+{% endif %}
+{% endblock %}
